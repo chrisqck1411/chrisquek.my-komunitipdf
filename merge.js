@@ -144,43 +144,44 @@
   }
 
   /* ---- merge ---- */
-  function merge() {
+  async function merge() {
     if (busy || files.length < 2) return;
-    busy = true;
-    mergeBtn.disabled = true;
-    setStatus('WORKING: reading ' + files.length + ' files…');
 
     var PDFLib = window.PDFLib;
     if (!PDFLib || !PDFLib.PDFDocument) {
       setStatus('ERROR: pdf-lib failed to load. Reload the page and try again.', 'err');
-      busy = false; render(); return;
+      return;
     }
 
-    var out = PDFLib.PDFDocument.create();
-    var chain = Promise.resolve();
+    busy = true;
+    mergeBtn.disabled = true;
+    var out = null;
 
-    files.forEach(function (entry) {
-      chain = chain.then(function () {
-        return entry.file.arrayBuffer().then(function (buf) {
-          return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false });
-        }).then(function (src) {
-          return out.copyPages(src, src.getPageIndices());
-        }).then(function (pages) {
-          pages.forEach(function (page) { out.addPage(page); });
-        }).catch(function (err) {
-          var name = entry.file.name;
-          if (err && (err.name === 'EncryptedPDFError' || /encrypt/i.test(String(err && err.message)))) {
-            throw new Error('"' + name + '" is password-protected. Password-protected PDFs are not supported.');
-          }
-          throw new Error('Could not read "' + name + '": ' + (err && err.message ? err.message : 'unknown error'));
-        });
-      });
-    });
+    try {
+      out = await PDFLib.PDFDocument.create();
 
-    chain.then(function () {
+      for (var i = 0; i < files.length; i++) {
+        var entry = files[i];
+        setStatus('WORKING: reading file ' + (i + 1) + ' of ' + files.length + '…');
+        var buf;
+        try {
+          buf = await entry.file.arrayBuffer();
+        } catch (err) {
+          throw readError(entry.file.name, err);
+        }
+        var src;
+        try {
+          src = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: false });
+        } catch (err) {
+          throw readError(entry.file.name, err);
+        }
+        var pages = await out.copyPages(src, src.getPageIndices());
+        pages.forEach(function (page) { out.addPage(page); });
+      }
+
       setStatus('WORKING: writing merged PDF…');
-      return out.save();
-    }).then(function (bytes) {
+      var bytes = await out.save();
+
       var blob = new Blob([bytes], { type: 'application/pdf' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
@@ -191,12 +192,19 @@
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
       setStatus('MERGE COMPLETE → ' + a.download + ' (' + fmtSize(blob.size) + '). Saved to your downloads.', 'ok');
-    }).catch(function (err) {
+    } catch (err) {
       setStatus('ERROR: ' + (err && err.message ? err.message : 'merge failed.'), 'err');
-    }).then(function () {
-      busy = false;
-      render();
-    });
+    }
+
+    busy = false;
+    render();
+  }
+
+  function readError(name, err) {
+    if (err && (err.name === 'EncryptedPDFError' || /encrypt/i.test(String(err && err.message)))) {
+      return new Error('"' + name + '" is password-protected. Password-protected PDFs are not supported.');
+    }
+    return new Error('Could not read "' + name + '": ' + (err && err.message ? err.message : 'unknown error'));
   }
 
   function stamp() {
