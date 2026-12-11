@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#06070D" />
+<meta name="description" content="Turn JPG images into one clean PDF. 100% in your browser, free, no upload." />
+<title>JPG → PDF — KomunitiPDF</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="styles.css?v=20261211e" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">K</span><span>KOMUNITI<span class="dim">PDF</span></span></a>
+    <div class="top-actions">
+      <div class="sys"><b>SYS:</b> LOCAL-ONLY <b>·</b> NO-UPLOAD</div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">THEME: DARK</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="prompt">$ komunitipdf run jpg2pdf <span class="cursor"></span></p>
+    <h1>JPG → <span class="ac">PDF</span></h1>
+    <p>Turn JPG photos or scans into one clean PDF, in the order you choose. Everything happens in your browser.</p>
+  </section>
+
+  <h2 class="label"><span class="ac">load</span> // select JPGs</h2>
+  <section class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose JPG files">
+      <b>[ DROP JPGs HERE ]</b> or tap to choose files<br>You can add more at any time
+    </div>
+    <input type="file" id="fileInput" accept="image/jpeg,.jpg,.jpeg" multiple hidden />
+    <div id="fileList" aria-live="polite"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">options</span> // page size</h2>
+  <section class="panel">
+    <div class="opts">
+      <div class="opt">
+        <label for="pageMode">Pages</label>
+        <select id="pageMode">
+          <option value="a4">Fit A4, centered</option>
+          <option value="match">Match image size</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="note" id="note">0 files · 0 B · <span class="ac">0 bytes uploaded</span></span>
+      <button class="btn" id="goBtn" disabled>EXECUTE CONVERT</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">info</span> // notes</h2>
+  <p class="note">JPG/JPEG files only (PNG and other formats are rejected — they would need a different embed path). Warns above 50 MB total, refuses above 100 MB. Files stay in this tab's memory and are cleared when you close it.</p>
+</main>
+
+<footer>
+  <div class="wrap">KOMUNITIPDF — free community PDF tools. <span class="ac">100% local</span> · zero cost · no tracking.</div>
+</footer>
+
+<script src="icons.js?v=20261211a"></script>
+<script src="core.js?v=20261211b"></script>
+<script src="pdf-lib.min.js?v=1.17.1"></script>
+<script src="jpg2pdf.js?v=20261211a"></script>
+</body>
+</html>

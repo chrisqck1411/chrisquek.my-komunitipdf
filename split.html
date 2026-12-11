@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#06070D" />
+<meta name="description" content="Split a PDF or extract selected pages into a new PDF. 100% in your browser, free, no upload." />
+<title>Split &amp; Extract PDF — KomunitiPDF</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="styles.css?v=20261211e" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">K</span><span>KOMUNITI<span class="dim">PDF</span></span></a>
+    <div class="top-actions">
+      <div class="sys"><b>SYS:</b> LOCAL-ONLY <b>·</b> NO-UPLOAD</div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">THEME: DARK</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="prompt">$ komunitipdf run split <span class="cursor"></span></p>
+    <h1>Split &amp; <span class="ac">Extract</span></h1>
+    <p>Extract selected pages into a new PDF, or split every page into its own file. Everything happens in your browser.</p>
+  </section>
+
+  <h2 class="label"><span class="ac">load</span> // select a PDF</h2>
+  <section class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF file">
+      <b>[ DROP PDF HERE ]</b> or tap to choose a file
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+    <div id="fileRow" aria-live="polite"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">options</span> // what to do</h2>
+  <section class="panel">
+    <div class="opts">
+      <div class="opt">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="extract">Extract pages → one PDF</option>
+          <option value="all">Split every page → separate PDFs</option>
+        </select>
+      </div>
+      <div class="opt" id="rangeOpt">
+        <label for="range">Pages</label>
+        <input type="text" id="range" placeholder="1-3, 7, 10-12" autocomplete="off" />
+        <span class="hint">Ranges and single pages, comma-separated</span>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="note" id="note">no file loaded</span>
+      <button class="btn" id="goBtn" disabled>EXECUTE SPLIT</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">info</span> // notes</h2>
+  <p class="note">Warns above 50 MB, refuses above 100 MB. Password-protected PDFs are not supported. Splitting every page triggers several downloads — your browser may ask once for permission to download multiple files. Files stay in this tab's memory and are cleared when you close it.</p>
+</main>
+
+<footer>
+  <div class="wrap">KOMUNITIPDF — free community PDF tools. <span class="ac">100% local</span> · zero cost · no tracking.</div>
+</footer>
+
+<script src="icons.js?v=20261211a"></script>
+<script src="core.js?v=20261211b"></script>
+<script src="pdf-lib.min.js?v=1.17.1"></script>
+<script src="split.js?v=20261211a"></script>
+</body>
+</html>

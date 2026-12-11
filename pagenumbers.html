@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#06070D" />
+<meta name="description" content="Add page numbers to a PDF — position, format and size. 100% in your browser, free, no upload." />
+<title>Page Numbers — KomunitiPDF</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="styles.css?v=20261211e" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">K</span><span>KOMUNITI<span class="dim">PDF</span></span></a>
+    <div class="top-actions">
+      <div class="sys"><b>SYS:</b> LOCAL-ONLY <b>·</b> NO-UPLOAD</div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">THEME: DARK</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="prompt">$ komunitipdf run number <span class="cursor"></span></p>
+    <h1>Page <span class="ac">Numbers</span></h1>
+    <p>Stamp page numbers onto every page, your way. Everything happens in your browser.</p>
+  </section>
+
+  <h2 class="label"><span class="ac">load</span> // select a PDF</h2>
+  <section class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF file">
+      <b>[ DROP PDF HERE ]</b> or tap to choose a file
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+    <div id="fileRow" aria-live="polite"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">options</span> // numbering</h2>
+  <section class="panel">
+    <div class="opts">
+      <div class="opt">
+        <label for="position">Position</label>
+        <select id="position">
+          <option value="bottom-center">Bottom center</option>
+          <option value="bottom-right">Bottom right</option>
+          <option value="top-center">Top center</option>
+          <option value="top-right">Top right</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label for="format">Format</label>
+        <select id="format">
+          <option value="plain">1</option>
+          <option value="ofn">1 / N</option>
+          <option value="page">Page 1</option>
+          <option value="pageofn">Page 1 of N</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label for="size">Font size</label>
+        <input type="number" id="size" min="6" max="36" step="1" value="10" />
+      </div>
+      <div class="opt">
+        <label for="margin">Margin (pt)</label>
+        <input type="number" id="margin" min="0" max="100" step="1" value="24" />
+      </div>
+      <div class="opt">
+        <label for="skipFirst">First page</label>
+        <select id="skipFirst">
+          <option value="no">Number it (1)</option>
+          <option value="yes">Skip it (cover page)</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="note" id="note">no file loaded</span>
+      <button class="btn" id="goBtn" disabled>EXECUTE NUMBERING</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">info</span> // notes</h2>
+  <p class="note">Warns above 50 MB, refuses above 100 MB. Password-protected PDFs are not supported. Numbers are drawn in Helvetica; on pages that are already rotated, the number follows the page's rotation. Skipping the first page means page 2 gets "2". Files stay in this tab's memory and are cleared when you close it.</p>
+</main>
+
+<footer>
+  <div class="wrap">KOMUNITIPDF — free community PDF tools. <span class="ac">100% local</span> · zero cost · no tracking.</div>
+</footer>
+
+<script src="icons.js?v=20261211a"></script>
+<script src="core.js?v=20261211b"></script>
+<script src="pdf-lib.min.js?v=1.17.1"></script>
+<script src="pagenumbers.js?v=20261211a"></script>
+</body>
+</html>

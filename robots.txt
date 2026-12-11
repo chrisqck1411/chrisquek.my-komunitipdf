@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://komunitipdf.chrisquek.my/sitemap.xml

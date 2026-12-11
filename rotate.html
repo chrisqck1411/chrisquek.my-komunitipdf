@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#06070D" />
+<meta name="description" content="Rotate all pages of a PDF by 90, 180 or 270 degrees. 100% in your browser, free, no upload." />
+<title>Rotate PDF — KomunitiPDF</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="styles.css?v=20261211e" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">K</span><span>KOMUNITI<span class="dim">PDF</span></span></a>
+    <div class="top-actions">
+      <div class="sys"><b>SYS:</b> LOCAL-ONLY <b>·</b> NO-UPLOAD</div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">THEME: DARK</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="prompt">$ komunitipdf run rotate <span class="cursor"></span></p>
+    <h1>Rotate <span class="ac">PDF</span></h1>
+    <p>Turn every page 90°, 180° or 270°. Everything happens in your browser.</p>
+  </section>
+
+  <h2 class="label"><span class="ac">load</span> // select a PDF</h2>
+  <section class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF file">
+      <b>[ DROP PDF HERE ]</b> or tap to choose a file
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+    <div id="fileRow" aria-live="polite"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">options</span> // direction</h2>
+  <section class="panel">
+    <div class="opts">
+      <div class="opt">
+        <label for="angle">Turn pages</label>
+        <select id="angle">
+          <option value="90">90° clockwise</option>
+          <option value="180">180°</option>
+          <option value="270">270° clockwise (90° anti-clockwise)</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="note" id="note">no file loaded</span>
+      <button class="btn" id="goBtn" disabled>EXECUTE ROTATE</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">info</span> // notes</h2>
+  <p class="note">Warns above 50 MB, refuses above 100 MB. Password-protected PDFs are not supported. The rotation applies to all pages and adds to any existing page rotation. Files stay in this tab's memory and are cleared when you close it.</p>
+</main>
+
+<footer>
+  <div class="wrap">KOMUNITIPDF — free community PDF tools. <span class="ac">100% local</span> · zero cost · no tracking.</div>
+</footer>
+
+<script src="icons.js?v=20261211a"></script>
+<script src="core.js?v=20261211b"></script>
+<script src="pdf-lib.min.js?v=1.17.1"></script>
+<script src="rotate.js?v=20261211a"></script>
+</body>
+</html>
