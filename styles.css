@@ -100,9 +100,9 @@ a { color: var(--accent); }
 /* ---- section labels & tool grid ---- */
 .label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); margin: 42px 0 12px; }
 .label .ac { color: var(--accent); }
-.grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .card {
-  flex: 1 1 220px; min-width: 0; position: relative; padding: 16px;
+  position: relative; padding: 16px;
   background: var(--panel); border: 1px solid var(--border); border-radius: 2px;
   display: flex; flex-direction: column; gap: 9px;
   transition: border-color 0.15s;
