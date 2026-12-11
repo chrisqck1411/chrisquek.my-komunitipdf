@@ -1,17 +1,10 @@
 /* KomunitiPDF — applies the theme before first paint (no flash).
-   Follows the device setting until the visitor picks a theme, then
-   remembers the choice in localStorage (key: kpdf-theme). Default: dark. */
+   Light is the default. If the visitor picks a theme with the toggle,
+   the choice is remembered in localStorage (key: kpdf-theme). */
 (function () {
   'use strict';
   var saved = null;
   try { saved = localStorage.getItem('kpdf-theme'); } catch (e) { /* storage unavailable */ }
-  var theme;
-  if (saved === 'light' || saved === 'dark') {
-    theme = saved;
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-    theme = 'light';
-  } else {
-    theme = 'dark';
-  }
+  var theme = (saved === 'light' || saved === 'dark') ? saved : 'light';
   document.documentElement.setAttribute('data-theme', theme);
 })();
