@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#06070D" />
+<meta name="description" content="Merge PDF files in your browser. 100% local, free, no upload, no signup." />
+<title>Merge PDF — KomunitiPDF</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css?v=20261211a" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">K</span><span>KOMUNITI<span class="dim">PDF</span></span></a>
+    <div class="sys"><b>SYS:</b> LOCAL-ONLY <b>·</b> NO-UPLOAD</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="prompt">$ komunitipdf run merge <span class="cursor"></span></p>
+    <h1>Merge <span class="ac">PDF</span></h1>
+    <p>Combine PDF files into one, in the order you choose. Everything happens in your browser — nothing is uploaded.</p>
+  </section>
+
+  <h2 class="label"><span class="ac">run</span> // select files</h2>
+  <section class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose PDF files">
+      <b>[ DROP PDFs HERE ]</b> or tap to choose files<br>You can add more at any time
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden />
+    <div id="fileList" aria-live="polite"></div>
+    <div class="actions">
+      <span class="note" id="note">0 files · 0 KB · <span class="ac">0 bytes uploaded</span></span>
+      <button class="btn" id="mergeBtn" disabled>EXECUTE MERGE</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">info</span> // limits</h2>
+  <p class="note">Warns above 50 MB total, refuses above 100 MB (browser memory limit). Password-protected PDFs are not supported. Your files stay in this tab's memory and are cleared when you close it.</p>
+</main>
+
+<footer>
+  <div class="wrap">KOMUNITIPDF — free community PDF tools. <span class="ac">100% local</span> · zero cost · no tracking.</div>
+</footer>
+
+<script src="icons.js?v=20261211a"></script>
+<script src="pdf-lib.min.js?v=1.17.1"></script>
+<script src="merge.js?v=20261211a"></script>
+</body>
+</html>
