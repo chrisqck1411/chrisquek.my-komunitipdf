@@ -5,5 +5,10 @@
   X-Frame-Options: DENY
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
-# TODO after the Pages project exists: add an X-Robots-Tag: noindex rule for the
-# pages.dev preview address so only komunitipdf.chrisquek.my is indexed.
+# Keep pages.dev addresses out of search results (official Cloudflare recipe);
+# the custom domain komunitipdf.chrisquek.my stays indexable.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
