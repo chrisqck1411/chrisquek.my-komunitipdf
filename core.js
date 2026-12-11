@@ -171,6 +171,26 @@
     return uniq;
   }
 
+  /* Render one PDF page into a canvas, fitted to cssWidth CSS pixels, crisp
+     on high-DPI screens. Requires pdf.js (window.pdfjsLib) on the page.
+     Resolves { viewport, dpr } — canvas device px = CSS px * dpr, and
+     viewport.convertToPdfPoint(canvasX, canvasY) maps back to PDF points. */
+  function renderPdfPage(pdf, pageNum, canvas, cssWidth) {
+    var dpr = window.devicePixelRatio || 1;
+    return pdf.getPage(pageNum).then(function (page) {
+      var base = page.getViewport({ scale: 1 });
+      var cssScale = cssWidth / base.width;
+      var viewport = page.getViewport({ scale: cssScale * dpr });
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.width = '100%';
+      return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise.then(function () {
+        page.cleanup();
+        return { viewport: viewport, dpr: dpr, cssWidth: cssWidth };
+      });
+    });
+  }
+
   window.KPDF = {
     fmtSize: fmtSize,
     stamp: stamp,
@@ -181,6 +201,7 @@
     downloadBlob: downloadBlob,
     readError: readError,
     renderFileRow: renderFileRow,
-    parseRanges: parseRanges
+    parseRanges: parseRanges,
+    renderPdfPage: renderPdfPage
   };
 })();
