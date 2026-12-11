@@ -147,6 +147,30 @@
     if (window.kpdfDrawIcons) kpdfDrawIcons(container);
   }
 
+  /* Parse "1-3, 7, 10-12" into a sorted, unique, 1-based page list. */
+  function parseRanges(str, max) {
+    var out = [];
+    String(str || '').split(',').forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      var m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (m) {
+        var a = +m[1], b = +m[2];
+        if (a > b) { var t = a; a = b; b = t; }
+        for (var i = a; i <= b; i++) out.push(i);
+      } else if (/^\d+$/.test(part)) {
+        out.push(+part);
+      } else {
+        throw new Error('Cannot understand "' + part + '" in the page range.');
+      }
+    });
+    if (!out.length) throw new Error('Enter at least one page number, e.g. 1-3, 7.');
+    var uniq = out.filter(function (v, i) { return out.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    var bad = uniq.filter(function (v) { return v < 1 || v > max; });
+    if (bad.length) throw new Error('Page ' + bad[0] + ' is out of range (1–' + max + ').');
+    return uniq;
+  }
+
   window.KPDF = {
     fmtSize: fmtSize,
     stamp: stamp,
@@ -156,6 +180,7 @@
     wireDrop: wireDrop,
     downloadBlob: downloadBlob,
     readError: readError,
-    renderFileRow: renderFileRow
+    renderFileRow: renderFileRow,
+    parseRanges: parseRanges
   };
 })();

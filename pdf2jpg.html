@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#06070D" />
+<meta name="description" content="Turn PDF pages into JPG or PNG images, zipped. 100% in your browser, free, no upload." />
+<title>PDF → JPG — KomunitiPDF</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="styles.css?v=20261211e" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">K</span><span>KOMUNITI<span class="dim">PDF</span></span></a>
+    <div class="top-actions">
+      <div class="sys"><b>SYS:</b> LOCAL-ONLY <b>·</b> NO-UPLOAD</div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">THEME: DARK</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="prompt">$ komunitipdf run pdf2jpg <span class="cursor"></span></p>
+    <h1>PDF → <span class="ac">JPG</span></h1>
+    <p>Turn PDF pages into images, packed into one zip. Everything happens in your browser.</p>
+  </section>
+
+  <h2 class="label"><span class="ac">load</span> // select a PDF</h2>
+  <section class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF file">
+      <b>[ DROP PDF HERE ]</b> or tap to choose a file
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+    <div id="fileRow" aria-live="polite"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">options</span> // output</h2>
+  <section class="panel">
+    <div class="opts">
+      <div class="opt">
+        <label for="format">Image format</label>
+        <select id="format">
+          <option value="jpg">JPG (smaller)</option>
+          <option value="png">PNG (lossless)</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label for="scale">Resolution</label>
+        <select id="scale">
+          <option value="1">1× (~72 dpi)</option>
+          <option value="1.5">1.5× (~108 dpi)</option>
+          <option value="2" selected>2× (~144 dpi)</option>
+          <option value="3">3× (~216 dpi)</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label for="pages">Pages</label>
+        <select id="pages">
+          <option value="all">All pages</option>
+          <option value="range">Only these pages</option>
+        </select>
+      </div>
+      <div class="opt" id="rangeOpt" hidden>
+        <label for="range">Pages</label>
+        <input type="text" id="range" placeholder="1-3, 7, 10-12" autocomplete="off" />
+        <span class="hint">Ranges and single pages, comma-separated</span>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="note" id="note">no file loaded</span>
+      <button class="btn" id="goBtn" disabled>EXECUTE CONVERT</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <h2 class="label"><span class="ac">info</span> // notes</h2>
+  <p class="note">Warns above 50 MB, refuses above 100 MB. Password-protected PDFs are not supported. Pages come out as image files named page-01.jpg and so on, in one zip. Very high resolution on big documents can exhaust mobile memory — start at 2×. PDFs that rely on rare CJK character maps may render some text blank. Files stay in this tab's memory and are cleared when you close it.</p>
+</main>
+
+<footer>
+  <div class="wrap">KOMUNITIPDF — free community PDF tools. <span class="ac">100% local</span> · zero cost · no tracking.</div>
+</footer>
+
+<script src="icons.js?v=20261211a"></script>
+<script src="core.js?v=20261211c"></script>
+<script src="pdf.min.js?v=3.11.174"></script>
+<script src="jszip.min.js?v=3.10.1"></script>
+<script src="pdf2jpg.js?v=20261211a"></script>
+</body>
+</html>
