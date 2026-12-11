@@ -156,6 +156,17 @@ a { color: var(--accent); }
 .btn:hover { background: var(--accent-hi); }
 .btn[disabled] { cursor: not-allowed; opacity: 0.45; box-shadow: none; }
 
+/* ---- tool options ---- */
+.opts { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0 4px; }
+.opt { display: flex; flex-direction: column; gap: 5px; }
+.opt label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.opt select, .opt input[type="text"], .opt input[type="number"] {
+  font-family: inherit; font-size: 13px; color: var(--text); background: var(--file-bg);
+  border: 1px solid var(--border); border-radius: 1px; padding: 7px 10px; min-width: 150px; max-width: 100%;
+}
+.opt select:focus-visible, .opt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.opt .hint { font-size: 11px; color: var(--dim); }
+
 /* ---- status / result lines ---- */
 .status { font-size: 13px; margin-top: 12px; color: var(--muted); min-height: 21px; }
 .status.err { color: var(--err-fg); background: var(--err-bg); border: 1px solid var(--err-bd); padding: 8px 12px; }
